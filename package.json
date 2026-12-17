@@ -5,7 +5,8 @@
   "scripts": {
     "start": "node --env-file-if-exists=.env server.js",
     "dev": "node --watch --env-file-if-exists=.env server.js",
-    "qrcode": "node --env-file-if-exists=.env scripts/companion-qrcode.js"
+    "qrcode": "node --env-file-if-exists=.env scripts/companion-qrcode.js",
+    "bind-token": "node scripts/bind-token.js"
   },
   "keywords": [],
   "author": "",

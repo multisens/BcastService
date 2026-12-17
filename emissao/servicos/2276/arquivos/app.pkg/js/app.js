@@ -174,3 +174,6 @@ async function startLightEffects() {
 }
 
 startLightEffects();
+
+// The headset needs the key registered before it calls the APIs.
+registerBindContext();
