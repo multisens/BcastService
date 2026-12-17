@@ -1,0 +1,10 @@
+{
+    "json.schemas": [
+        { "fileMatch": ["**/canais/*.json"], "url": "https://raw.githubusercontent.com/multisens/bcast-sim/main/schemas/canal.schema.json" },
+        { "fileMatch": ["**/servicos/*/servico.json"], "url": "https://raw.githubusercontent.com/multisens/bcast-sim/main/schemas/servico.schema.json" },
+        { "fileMatch": ["**/servicos/*/aplicacao.json"], "url": "https://raw.githubusercontent.com/multisens/bcast-sim/main/schemas/aplicacao.schema.json" },
+        { "fileMatch": ["**/servicos/*/carrossel.json"], "url": "https://raw.githubusercontent.com/multisens/bcast-sim/main/schemas/carrossel.schema.json" },
+        { "fileMatch": ["**/servicos/*/privacidade.json"], "url": "https://raw.githubusercontent.com/multisens/bcast-sim/main/schemas/privacidade.schema.json" },
+        { "fileMatch": ["**/servicos/*/fluxos/*.json", "!**/servicos/*/fluxos/*.events.json"], "url": "https://raw.githubusercontent.com/multisens/bcast-sim/main/schemas/fluxo.schema.json" }
+    ]
+}
