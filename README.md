@@ -1,36 +1,73 @@
 # Broadcaster Service
 
-Simulation of TV 3.0 services broadcasting.
+Broadcaster services for the TV 3.0 testbed: the channels, services and
+broadcaster applications emitted by its simulated broadcaster (`bcast-sim`),
+and the pages that run outside the receiver, such as the phone companion.
 
-* `emissao/`: description of the broadcast (channels, services, carousels,
-  application packages), emitted by bcast-sim of the testbed. See
-  `emissao/README.md`.
+Testbed documentation: <https://multisens.com.br/TV30/>
+
+* `emissao/`: the emission folder (channels, services, streams, carousels and
+  application packages).
 * `server.js`: HTTPS server of `public/`, the pages that run outside the
-  receiver (companions) and their media.
+  receiver and their media.
+* `scripts/companion-qrcode.js`: QR code of the companion
+  (`npm run qrcode`).
 
 
-# public/
+# Emission
 
-```
-public/
-├── carnaval/              application of service 2276
-│   ├── companion/         companion (phone): pages, css/, js/, media/
-│   └── vr/                NCL360 scene of the VR device and its media
-└── tv3/                   access to the TV 3.0 WebServices by a non-local
-                           client: certificate, kex pairing, remote device
-```
-
-The replay videos of the companion (`public/carnaval/companion/media/*.mp4`)
-are 720p versions of the originals (without audio, index at the start):
+`emissao/` follows the format of the `bcast-sim` emission folder, described in
+[Emissora simulada](https://multisens.com.br/TV30/emissora-simulada/) and
+[Pôr uma app de emissora no ar](https://multisens.com.br/TV30/por-app-de-emissora-no-ar/).
+To emit it, point the testbed to this folder in its `.env`, with the absolute
+path, and recreate the containers (`./tv30 up`):
 
 ```
-$ ffmpeg -i <original.mp4> -vf scale=-2:720 \
-    -c:v libx264 -preset slow -crf 23 -maxrate 3M -bufsize 6M \
-    -profile:v high -pix_fmt yuv420p -an -movflags +faststart <output.mp4>
+EMISSION_HOST_DIR=/path/to/BcastService/emissao
 ```
 
+Changing a file reloads the declarations without restarting `bcast-sim`.
+After changing an application package, update the `lastModified` of its file in
+the service's `carrossel.json`, or the receiver keeps the cached version.
 
-# Execution
+## Channels and services
+
+| Channel (bsid) | Service | Name | Virtual channel | Content |
+|---|---|---|---|---|
+| 8324 | 2276 | UFCIRJ TV | 5.1 | Rio Carnaval 2025 |
+| 833 | 2782 | UFF TV | 2.1 | Experiência Multissensorial |
+
+Both services are `Broadcast`: the live stream (video and audio, 1080p, in a
+loop) and the application package (`app.pkg`, `AUTOSTART`) go through the
+carousel.
+
+### 2276: UFCIRJ TV (carnaval)
+
+Live broadcast of the samba school parades. The application (`app.pkg`):
+
+* light effects through the SEPE renderers of the local TV 3.0 API
+  (`js/sepe.js`);
+* VR headset (remote device of class `guarana`, `js/vr.js`): connects to it
+  and receives its votes. Starting the NCL360 scene (`public/carnaval/vr/`)
+  needs `VR_REMOTE_MEDIA_PATH` and `VR_REMOTE_USERFILES_PATH`, still empty;
+* companion: shows a QR code with the address of the companion and talks to it
+  as a remote device (see [Companion](#companion));
+* vote for the winner, from the VR headset and the companions.
+
+### 2782: UFF TV (aquario)
+
+Multisensory presentation: the application turns the stream events into light,
+scent and wind effects of the SEPE renderers (`js/sepe.js`).
+
+### Stream events
+
+The `fluxos/*.events.json` files keep the effects timeline of the old server.
+They are not in the `bcast-sim` format, and `bcast-sim` does not publish
+stream events yet: the applications listen to `stream_event`, but the effects
+only run when an event arrives.
+
+
+# Pages server
 
 Node.js >= 20.19.
 
@@ -44,40 +81,45 @@ Environment (`.env`):
 
 * `TLS_DIR` (required): folder with `key.pem` and `cert.pem`. Use the
   certificate of the TV 3.0 WebServices of the testbed (`TESTBED/.tv30/tls`),
-  so that the phone accepts a single warning
-* `PORT`: HTTPS port (default `8443`)
+  so that the phone accepts a single certificate.
+* `PORT`: HTTPS port (default `8443`).
 
-The server is HTTPS only: the companion pairing uses Web Crypto, which needs
-a secure context.
+The server is HTTPS only: the companion pairing uses Web Crypto, which needs a
+secure context.
+
+```
+public/
+├── carnaval/              pages of service 2276
+│   ├── companion/         companion (phone): pages, css/, js/, media/
+│   └── vr/                NCL360 scene of the VR headset and its media
+└── tv3/                   access to the TV 3.0 WebServices by a non-local
+                           client: certificate, kex pairing, remote device
+```
 
 
 # Companion
 
-The companion runs on the phone's browser, with nothing to install (it can
-be added to the home screen: `manifest.webmanifest`). Address:
-`https://<host>:8443/carnaval/companion/`.
+The companion of service 2276 runs on the phone's browser, with nothing to
+install; it can be added to the home screen (`manifest.webmanifest`).
+Address: `https://<host>:8443/carnaval/companion/`. The pairing with the TV
+follows [Chamar as APIs de outro aparelho](https://multisens.com.br/TV30/apis-de-outro-aparelho/).
 
-Flow (`public/tv3/` and `public/carnaval/companion/js/companion.js`):
+## Messages
 
-1. `tv3-auth.js` checks `https://<host>:44643/health`. With the certificate
-   of the receiver not accepted yet, the page shows a button that opens that
-   address, for the user to accept the warning.
-2. kex pairing (ABNT NBR 25608, C.4.3.3): `/tv3/authorize?pm=kex`, the TV
-   asks for the authorization and shows a PIN, the user types it on the
-   phone, and `/tv3/token` with the `challenge-response` gives the access
-   token. `tv3-crypto.js` has the ECDH P-256, SHA-256 and AES-128-ECB.
-3. The `refreshToken` stays in the `localStorage`: the next accesses skip the
-   pairing.
-4. `POST /tv3/remote-device` (class `companion`) and the WebSocket with the
-   TV application, which sends `replay` and `message` (vote) and receives the
-   votes.
+| Direction | Message | Effect |
+|---|---|---|
+| TV → companion | `{type: 'hello'}` | shows the connection |
+| TV → companion | `{type: 'replay', value: 'start' \| 'stop'}` | opens or closes the replays (`replay.html`) |
+| TV → companion | `{type: 'message', value: 'start'}` | opens the vote (`vote.html`) |
+| companion → TV | `{type: 'vote', choice}` | a vote; `choice` is `beijaflor`, `granderio`, `imperatriz`, `mangueira`, `portela` or `viradouro` |
 
-The TV application shows a QR code with the address of the companion:
-`npm run qrcode` generates it (`app.pkg/media/qrcode.png`) with the LAN
-address of this machine; then update the `lastModified` of `app.pkg` in
-`emissao/servicos/2276/carrossel.json`, or the receiver keeps the old image.
+## QR code
 
+The TV application shows a QR code with the address of the companion.
+`npm run qrcode` generates it (`app.pkg/media/qrcode.png`) with the LAN address
+of this machine, or with the URL given as argument; then update the
+`lastModified` of `app.pkg` in `emissao/servicos/2276/carrossel.json`.
 
-# Scripts
+# License
 
-* `scripts/companion-qrcode.js`: QR code of the companion (`npm run qrcode`)
+[Apache-2.0](LICENSE).
