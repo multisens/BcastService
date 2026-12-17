@@ -31,8 +31,8 @@
 		<port component="botao1"/>
 		<port component="botao2"/>
 
-		<!-- caminhos relativos a esta cena: o player busca as midias no mesmo
-		     host:porta de onde baixou a cena (o bcast). -->
+		<!-- caminhos relativos a esta cena: o oculos busca as midias pela API
+		     de arquivos da aplicacao, como a cena (A.3.20.2, Tabela A.31). -->
 		
         <media id="hub" src="media/hub.mp4" descriptor="dhub"/>
 

@@ -10,7 +10,7 @@
                 {
                     "contentLocation": "app.pkg",
                     "contentType": "multipart/related",
-                    "lastModified": "2026-12-17T17:40:00Z"
+                    "lastModified": "2026-12-17T21:30:00Z"
                 }
             ]
         },
@@ -33,6 +33,56 @@
                 {
                     "contentLocation": "live/carnaval-audio/init.mp4",
                     "contentType": "audio/mp4"
+                }
+            ]
+        },
+        {
+            "tsi": 16,
+            "cyclePeriod": 8000,
+            "files": [
+                {
+                    "contentLocation": "vr/cena.ncl360",
+                    "contentType": "application/x-ncl360"
+                },
+                {
+                    "contentLocation": "vr/media/botao3.png",
+                    "contentType": "image/png"
+                },
+                {
+                    "contentLocation": "vr/media/bf0.png",
+                    "contentType": "image/png"
+                },
+                {
+                    "contentLocation": "vr/media/bf1.png",
+                    "contentType": "image/png"
+                },
+                {
+                    "contentLocation": "vr/media/gr0.png",
+                    "contentType": "image/png"
+                },
+                {
+                    "contentLocation": "vr/media/gr1.png",
+                    "contentType": "image/png"
+                },
+                {
+                    "contentLocation": "vr/media/bandeira_GrandeRio.jpg",
+                    "contentType": "image/jpeg"
+                },
+                {
+                    "contentLocation": "vr/media/flag-imperatriz.jpg",
+                    "contentType": "image/jpeg"
+                },
+                {
+                    "contentLocation": "vr/media/hub.mp4",
+                    "contentType": "video/mp4"
+                },
+                {
+                    "contentLocation": "vr/media/granderio360.mp4",
+                    "contentType": "video/mp4"
+                },
+                {
+                    "contentLocation": "vr/media/imperatriz360.mp4",
+                    "contentType": "video/mp4"
                 }
             ]
         }

@@ -1,0 +1,6 @@
+hub.mp4: video of the NCL 360 scene (cena.ncl360), not in git because of its size.
+Download it to this folder, next to this file, before emitting service 2276:
+
+https://www.dropbox.com/scl/fi/6hs1s3dd6abnttyxwe7wk/hub.mp4?rlkey=5rp82n71uuy8uqswjmtua56zk&st=7jdboltn&dl=0
+
+    curl -L -o hub.mp4 'https://www.dropbox.com/scl/fi/6hs1s3dd6abnttyxwe7wk/hub.mp4?rlkey=5rp82n71uuy8uqswjmtua56zk&st=7jdboltn&dl=1'

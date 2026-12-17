@@ -1,0 +1,6 @@
+imperatriz360.mp4: video of the NCL 360 scene (cena.ncl360), not in git because of its size.
+Download it to this folder, next to this file, before emitting service 2276:
+
+https://www.dropbox.com/scl/fi/ldh9w7kqttn1oc272ck75/imperatriz360.mp4?rlkey=8n5a1m6gi6obwls32fktejfhi&st=2vujakik&dl=0
+
+    curl -L -o imperatriz360.mp4 'https://www.dropbox.com/scl/fi/ldh9w7kqttn1oc272ck75/imperatriz360.mp4?rlkey=8n5a1m6gi6obwls32fktejfhi&st=2vujakik&dl=1'

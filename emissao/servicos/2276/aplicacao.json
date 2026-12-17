@@ -7,6 +7,6 @@
         "controlCode": "AUTOSTART",
         "bcastEntryPackageUrl": "app.pkg",
         "bcastEntryPointUrl": "index.html",
-        "lctTSIRef": [10]
+        "lctTSIRef": [10, 16]
     }
 ]

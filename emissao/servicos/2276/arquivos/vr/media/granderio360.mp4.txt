@@ -1,0 +1,6 @@
+granderio360.mp4: video of the NCL 360 scene (cena.ncl360), not in git because of its size.
+Download it to this folder, next to this file, before emitting service 2276:
+
+https://www.dropbox.com/scl/fi/m191u25yk67bnn2ufpnnv/granderio360.mp4?rlkey=67dwdaqwiy6obxebetxbesl1z&st=oh3ed4fy&dl=0
+
+    curl -L -o granderio360.mp4 'https://www.dropbox.com/scl/fi/m191u25yk67bnn2ufpnnv/granderio360.mp4?rlkey=67dwdaqwiy6obxebetxbesl1z&st=oh3ed4fy&dl=1'
