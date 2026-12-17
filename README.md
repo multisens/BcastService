@@ -1,98 +1,82 @@
 # Broadcaster Service
 
-![Node Version](https://img.shields.io/badge/Node.js-23.11.1-blueviolet?logo=nodedotjs)  ![MQTT](https://img.shields.io/badge/MQTT-blueviolet?logo=mqtt)
+Simulation of TV 3.0 services broadcasting.
 
-The **Broadcaster Service** project provides an evironment for simulating a TV 3.0 service broadcasting.
-
-
-# Features
-
-* Distributed implementation of TV 3.0 components in a microservices fashion
-   * Broadcaster apps with video streaming
-* MQTT-based
-   * TV 3.0 transport layer signaling
+* `emissao/`: description of the broadcast (channels, services, carousels,
+  application packages), emitted by bcast-sim of the testbed. See
+  `emissao/README.md`.
+* `server.js`: HTTPS server of `public/`, the pages that run outside the
+  receiver (companions) and their media.
 
 
-# Dependencies
+# public/
 
-* Mosquitto MQTT Broker
-* Node JS
-* [FFmpeg](https://ffmpeg.org), only to prepare the media beforehand
-  (`scripts/ffmpeg-hls.sh`, `scripts/ffmpeg-dash.sh`). The service itself
-  serves the HLS segments already in `public/hls/<name>/` and builds the
-  playlist on each request (`src/modules/live_stream`); the TV30 image does
-  not include FFmpeg
+```
+public/
+├── carnaval/              application of service 2276
+│   ├── companion/         companion (phone): pages, css/, js/, media/
+│   └── vr/                NCL360 scene of the VR device and its media
+├── tv3/                   access to the TV 3.0 WebServices by a non-local
+│                          client: certificate, kex pairing, remote device
+└── eduplay/               js and media of eduplay (src/modules/eduplay),
+                           disconnected until its migration to emissao/
+```
 
-
-# Environment
-
-Required (server fails on boot if missing):
-
-* `MQTT_HOST` : hostname of the MQTT broker (service name inside Docker)
-* `BCAST_HOSTNAME` : hostname advertised in `bcastEntryPackageUrl` (must be the
-  Docker service name so AoP can proxy to it via the internal DNS)
-
-Optional (with defaults):
-
-* `PORT` : HTTP server port (default `8081`). In the TV30 compose the
-  container port stays 8081, and Docker publishes it on a free host port of
-  its choice (`docker compose port bcast 8081` shows which). `BCAST_PUBLISH`
-  in the TV30 root `.env` sets what goes in `ports:`; `8081:8081` pins it, as
-  the AoP running on the host needs. The AoP in a container reaches bcast at
-  `bcast:8081` on the Docker network, regardless of the host port
-* `BSID`, `EDUPLAY_SID`, `UFF_SID`, `WEBMEDIA_SID` : fixed service IDs (default
-  generated via cuid.slug at each restart, which leaves orphan retained topics;
-  the TV30 compose sets all four)
-* `USERS_TEST_SID` : service ID of users-test (default
-  `urn:tv30:service:users-test`, fixed)
-* `EDUPLAY_LOGIC_PORT` : port of the eduplay quiz logic server, used in the
-  presenter page URL on the `BCAST_HOSTNAME` host (default `8082`; the TV30
-  compose does not start that server)
-* `EDUPLAY_APP_ID`, `UFF_APP_ID`, `USERS_TEST_APP_ID`, `WEBMEDIA_APP_ID` : the
-  `appId` of each application in its BALD (default `urn:tv30:app:<module>`,
-  fixed). The AoP derives the application's own host name from it, so a fixed
-  `appId` keeps the host, and what the app stores in the browser, across bcast
-  restarts
-* `LOG_LEVEL` : `ERROR` | `INFO` | `DEBUG` (default `ERROR`)
-
-See `.env.example` for the full list.
-
-
-# Broadcaster apps in the AoP graphics layer
-
-The AoP opens each broadcaster app on its own origin, and proxies that host
-to the `bcastEntryPackageUrl` of the app (see `aop/src/app-hosts.js` in TV30).
-The URL carries the `/graphicsAppProxy` prefix:
-`http://<app>.<APPS_DOMAIN>:<AoP port>/graphicsAppProxy<bcastEntryPointUrl>`
-(default domain `apps.localhost`), for instance
-`http://urn-tv30-app-users-test.apps.localhost:8080/graphicsAppProxy/users-test`.
-The AoP strips the prefix before the request reaches bcast. `<app>` is
-derived from the fixed `appId` (see Environment). The app's API calls then
-carry its own `Origin` (scheme, host and port only), which the AoP registers
-in `origins:associated` while the app runs.
-
-Being cross-origin, the AoP cannot dispatch events straight into the app's
-document. It sends them by `postMessage`, and `public/js/aop-bridge.js`
-re-dispatches them on `document`: `keydown`
-(`KeyboardEvent` with `key`), `timeupdate` (`CustomEvent`, `detail` = player
-time) and `stream_event` (`CustomEvent`, `detail` = JSON text). **Every app
-shown in the graphics layer must include it** (`<script
-src="js/aop-bridge.js"></script>`), as `users-test`, `webmedia`, `uff` and
-`eduplay` do; otherwise it gets no keys. Root-relative paths (`/js/...`,
-`/media/...`) resolve against the app host and are served by bcast.
+The videos (`*.mp4`) are not in git: copy them to
+`public/carnaval/companion/media/` (`abre_alas.mp4`, `comissao_frente.mp4`,
+`p-bandeira.mp4`).
 
 
 # Execution
 
-In TV30, bcast runs as the `bcast` container of the root `docker-compose.yml`
-(image `tv30-bcast`, `node dist/index.js`). Outside a container:
+Node.js >= 20.19.
 
-```$ npm i```
+```
+$ npm i
+$ cp .env.example .env     # set TLS_DIR
+$ npm start                # or npm run dev, which restarts on changes
+```
 
-```$ npm run build```
+Environment (`.env`):
 
-```$ npm run start```
+* `TLS_DIR` (required): folder with `key.pem` and `cert.pem`. Use the
+  certificate of the TV 3.0 WebServices of the testbed (`TESTBED/.tv30/tls`),
+  so that the phone accepts a single warning
+* `PORT`: HTTPS port (default `8443`)
 
-`npm run build` compiles the TypeScript to `dist/` and copies the EJS
-templates; `npm run start` runs `node dist/index.js`. For development,
-`npm run dev` runs `src/index.ts` with nodemon and ts-node.
+The server is HTTPS only: the companion pairing uses Web Crypto, which needs
+a secure context.
+
+
+# Companion
+
+The companion runs on the phone's browser, with nothing to install (it can
+be added to the home screen: `manifest.webmanifest`). Address:
+`https://<host>:8443/carnaval/companion/`.
+
+Flow (`public/tv3/` and `public/carnaval/companion/js/companion.js`):
+
+1. `tv3-auth.js` checks `https://<host>:44643/health`. With the certificate
+   of the receiver not accepted yet, the page shows a button that opens that
+   address, for the user to accept the warning.
+2. kex pairing (ABNT NBR 25608, C.4.3.3): `/tv3/authorize?pm=kex`, the TV
+   asks for the authorization and shows a PIN, the user types it on the
+   phone, and `/tv3/token` with the `challenge-response` gives the access
+   token. `tv3-crypto.js` has the ECDH P-256, SHA-256 and AES-128-ECB.
+3. The `refreshToken` stays in the `localStorage`: the next accesses skip the
+   pairing.
+4. `POST /tv3/remote-device` (class `companion`) and the WebSocket with the
+   TV application, which sends `replay` and `message` (vote) and receives the
+   votes.
+
+The TV application shows a QR code with the address of the companion:
+`npm run qrcode` generates it (`app.pkg/media/qrcode.png`) with the LAN
+address of this machine; then update the `lastModified` of `app.pkg` in
+`emissao/servicos/2276/carrossel.json`, or the receiver keeps the old image.
+
+
+# Scripts
+
+* `scripts/companion-qrcode.js`: QR code of the companion (`npm run qrcode`)
+* `scripts/ffmpeg-hls.sh`, `scripts/ffmpeg-dash.sh`: prepare HLS/DASH media
+  with [FFmpeg](https://ffmpeg.org)

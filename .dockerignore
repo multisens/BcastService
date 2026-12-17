@@ -1,8 +1,0 @@
-node_modules
-dist
-.env
-.git
-*.log
-# public/ is served by a bind mount in the docker-compose (service bcast),
-# not copied into the image.
-public
