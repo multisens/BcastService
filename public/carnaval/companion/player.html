@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Replay: <%= videoTitle %></title>
+    <title>Replay</title>
     <style>
         :root {
             --cor-fundo: #000000;
@@ -70,16 +70,28 @@
 </head>
 <body>
     <div class="video-container">
-        <video 
-            src="<%= videoSrc %>" 
-            controls 
-            autoplay 
-            loop
-            title="<%= videoTitle %>"
-            >
+        <video id="player" controls autoplay loop>
             Seu navegador não suporta a tag de vídeo.
         </video>
     </div>
 
+    <script>
+        // Replays offered in replay.html (?v=<name>).
+        const videoMap = {
+            comissao:   { title: 'Comissão de Frente',           src: 'media/comissao_frente.mp4' },
+            abrealas:   { title: 'Abre Alas',                    src: 'media/abre_alas.mp4' },
+            mestresala: { title: 'Mestre Sala & Porta Bandeira', src: 'media/p-bandeira.mp4' },
+        };
+
+        const video = videoMap[new URLSearchParams(location.search).get('v')];
+        const player = document.getElementById('player');
+        if (video) {
+            document.title = 'Replay: ' + video.title;
+            player.title = video.title;
+            player.src = video.src;
+        } else {
+            document.querySelector('.video-container').textContent = 'Vídeo não encontrado.';
+        }
+    </script>
 </body>
 </html>

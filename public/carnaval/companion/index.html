@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#1f2937">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Carnaval">
+    <title>Companion</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="icon.png">
+    <link rel="apple-touch-icon" href="icon.png">
+    <link rel="stylesheet" href="css/companion.css">
+</head>
+<body>
+    <div id="status-bar">Conectando...</div>
+
+    <!-- Certificate of the receiver not accepted yet. -->
+    <div id="cert" class="panel">
+        <p>Para falar com a TV, o celular precisa confiar no certificado dela.</p>
+        <p>Toque no botão, aceite o aviso de segurança (“Avançado” → “Continuar”) e volte para esta página.</p>
+        <a id="cert-link" class="button" target="_blank" rel="noopener">Autorizar conexão com a TV</a>
+        <button id="cert-retry" class="button secondary">Já autorizei</button>
+    </div>
+
+    <!-- kex pairing: PIN shown on the TV. -->
+    <form id="pin" class="panel" autocomplete="off">
+        <p>Digite o código de 4 dígitos que apareceu na TV.</p>
+        <input id="pin-input" type="text" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required>
+        <p id="pin-error" class="error"></p>
+        <button class="button" type="submit">Parear</button>
+    </form>
+
+    <div id="waiting" class="panel">
+        <span>Aguardando transmissão...</span>
+        <button id="retry" class="button" hidden>Tentar de novo</button>
+    </div>
+    <iframe id="content-frame"></iframe>
+
+    <script src="../../tv3/tv3-crypto.js"></script>
+    <script src="../../tv3/tv3-auth.js"></script>
+    <script src="js/companion.js"></script>
+</body>
+</html>
