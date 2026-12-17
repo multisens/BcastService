@@ -16,10 +16,8 @@ public/
 ├── carnaval/              application of service 2276
 │   ├── companion/         companion (phone): pages, css/, js/, media/
 │   └── vr/                NCL360 scene of the VR device and its media
-├── tv3/                   access to the TV 3.0 WebServices by a non-local
-│                          client: certificate, kex pairing, remote device
-└── eduplay/               js and media of eduplay (src/modules/eduplay),
-                           disconnected until its migration to emissao/
+└── tv3/                   access to the TV 3.0 WebServices by a non-local
+                           client: certificate, kex pairing, remote device
 ```
 
 The replay videos of the companion (`public/carnaval/companion/media/*.mp4`)
