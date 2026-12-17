@@ -1,0 +1,12 @@
+[
+    {
+        "appContextId": "urn:sbtvd:tv3.0:appcontext:carnaval",
+        "appType": "TV30-Ginga-HTML5",
+        "appId": "urn:sbtvd:tv3.0:app:carnaval",
+        "appName": "UFCIRJ App",
+        "controlCode": "AUTOSTART",
+        "bcastEntryPackageUrl": "app.pkg",
+        "bcastEntryPointUrl": "index.html",
+        "lctTSIRef": [10]
+    }
+]

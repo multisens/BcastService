@@ -1,0 +1,58 @@
+{
+    "Service": {
+        "id": "urn:sbtvd:tv3.0:sg:service:2276",
+        "globalServiceID": "urn:sbtvd:tv3.0:service:2276"
+    },
+    "Content": [
+        {
+            "id": "urn:sbtvd:tv3.0:sg:content:carnaval",
+            "ServiceReference": [
+                {
+                    "idRef": "urn:sbtvd:tv3.0:sg:service:2276"
+                }
+            ],
+            "Name": [
+                {
+                    "text": "Rio Carnaval 2025",
+                    "lang": "pt-BR"
+                }
+            ],
+            "Description": [
+                {
+                    "text": "Acompanhe a emoção, samba no pé, inovações e muita cultura nos três dias de desfile das escolas de samba do grupo especial do Rio de Janeiro. No VR, uma imersão nas baterias das escolas de samba.",
+                    "lang": "pt-BR"
+                }
+            ],
+            "Genre": [
+                {
+                    "href": "http://www.atsc.org/XMLSchemas/mh/2009/1.0/genre-cs/:Livre"
+                }
+            ],
+            "OtherRatings": [
+                {
+                    "ratingScheme": "",
+                    "RatingInformationString": "10anos"
+                }
+            ]
+        }
+    ],
+    "Schedule": [
+        {
+            "id": "urn:sbtvd:tv3.0:sg:schedule:2276",
+            "ServiceReference": {
+                "idRef": "urn:sbtvd:tv3.0:sg:service:2276"
+            },
+            "ContentReference": [
+                {
+                    "idRef": "urn:sbtvd:tv3.0:sg:content:carnaval"
+                }
+            ],
+            "PresentationWindow": [
+                {
+                    "startTime": "10:00",
+                    "endTime": "18:00"
+                }
+            ]
+        }
+    ]
+}
