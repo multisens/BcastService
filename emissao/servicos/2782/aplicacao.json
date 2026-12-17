@@ -1,0 +1,12 @@
+[
+    {
+        "appContextId": "urn:sbtvd:tv3.0:appcontext:aquario",
+        "appType": "TV30-Ginga-HTML5",
+        "appId": "urn:sbtvd:tv3.0:app:aquario",
+        "appName": "UFF App",
+        "controlCode": "AUTOSTART",
+        "bcastEntryPackageUrl": "app.pkg",
+        "bcastEntryPointUrl": "index.html",
+        "lctTSIRef": [10]
+    }
+]

@@ -1,0 +1,9 @@
+{
+    "bsid": 8324,
+    "bandwidth": 6,
+    "bamtGroupingType": "noGrouping",
+    "services": [
+        2276
+    ],
+    "llsCyclePeriod": 5000
+}

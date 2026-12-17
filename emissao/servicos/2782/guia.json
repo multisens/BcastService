@@ -1,0 +1,58 @@
+{
+    "Service": {
+        "id": "urn:sbtvd:tv3.0:sg:service:2782",
+        "globalServiceID": "urn:sbtvd:tv3.0:service:2782"
+    },
+    "Content": [
+        {
+            "id": "urn:sbtvd:tv3.0:sg:content:aquario",
+            "ServiceReference": [
+                {
+                    "idRef": "urn:sbtvd:tv3.0:sg:service:2782"
+                }
+            ],
+            "Name": [
+                {
+                    "text": "Experiência Multissensorial",
+                    "lang": "pt-BR"
+                }
+            ],
+            "Description": [
+                {
+                    "text": "Uma apresentação imersiva com efeitos sensoriais de luz e aroma! Somente na TV UFF!",
+                    "lang": "pt-BR"
+                }
+            ],
+            "Genre": [
+                {
+                    "href": "http://www.atsc.org/XMLSchemas/mh/2009/1.0/genre-cs/:Nature"
+                }
+            ],
+            "OtherRatings": [
+                {
+                    "ratingScheme": "",
+                    "RatingInformationString": "Livre"
+                }
+            ]
+        }
+    ],
+    "Schedule": [
+        {
+            "id": "urn:sbtvd:tv3.0:sg:schedule:2782",
+            "ServiceReference": {
+                "idRef": "urn:sbtvd:tv3.0:sg:service:2782"
+            },
+            "ContentReference": [
+                {
+                    "idRef": "urn:sbtvd:tv3.0:sg:content:aquario"
+                }
+            ],
+            "PresentationWindow": [
+                {
+                    "startTime": "14:10",
+                    "endTime": "16:30"
+                }
+            ]
+        }
+    ]
+}
