@@ -1,5 +1,5 @@
-// Communication with the companion apps: one direct socket per url the API
-// gives for each companion device. Needs remote-device.js.
+// Communication with the companion apps: one socket per companion device, at
+// the url of its local entry point. Needs remote-device.js.
 
 // Array of { url, socket }.
 let companionSockets = [];
@@ -12,8 +12,7 @@ async function connectCompanions(onVote) {
 
   const devices = await listRemoteDevices('companion');
   console.log('Companion devices fetched:', devices);
-  const infos = await Promise.all(devices.map((d) => getRemoteDeviceInfo(d.handle)));
-  const urls = Array.from(new Set(infos.flatMap(extractSocketUrls)));
+  const urls = Array.from(new Set(devices.map((d) => d.url)));
 
   await Promise.all(urls.map((url) => openCompanionSocket(url, onVote)));
   return companionSockets;

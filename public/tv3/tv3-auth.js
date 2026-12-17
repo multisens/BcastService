@@ -135,7 +135,6 @@ const TV3Auth = (() => {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'Accept-Version': '100.0',
         Authorization: `Bearer ${token}`,
       },
       body: JSON.stringify({ deviceClass, supportedTypes }),
@@ -153,7 +152,7 @@ const TV3Auth = (() => {
     fetch(`${BASE}/tv3/remote-device/${device.handle}`, {
       method: 'DELETE',
       keepalive: true,
-      headers: { 'Accept-Version': '100.0', Authorization: `Bearer ${device.token}` },
+      headers: { Authorization: `Bearer ${device.token}` },
     }).catch(() => {});
   }
 
