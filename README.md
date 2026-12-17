@@ -22,9 +22,8 @@ public/
                            disconnected until its migration to emissao/
 ```
 
-The videos (`*.mp4`) are not in git: copy them to
-`public/carnaval/companion/media/` (`abre_alas.mp4`, `comissao_frente.mp4`,
-`p-bandeira.mp4`).
+The replay videos of the companion (`public/carnaval/companion/media/*.mp4`)
+are 720p versions of the originals, made with `scripts/companion-replay.sh`.
 
 
 # Execution
