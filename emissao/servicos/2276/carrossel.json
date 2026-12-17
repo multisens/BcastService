@@ -9,7 +9,8 @@
             "files": [
                 {
                     "contentLocation": "app.pkg",
-                    "contentType": "multipart/related"
+                    "contentType": "multipart/related",
+                    "lastModified": "2026-12-17T15:55:00Z"
                 }
             ]
         },
