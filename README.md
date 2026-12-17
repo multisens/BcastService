@@ -23,7 +23,13 @@ public/
 ```
 
 The replay videos of the companion (`public/carnaval/companion/media/*.mp4`)
-are 720p versions of the originals, made with `scripts/companion-replay.sh`.
+are 720p versions of the originals (without audio, index at the start):
+
+```
+$ ffmpeg -i <original.mp4> -vf scale=-2:720 \
+    -c:v libx264 -preset slow -crf 23 -maxrate 3M -bufsize 6M \
+    -profile:v high -pix_fmt yuv420p -an -movflags +faststart <output.mp4>
+```
 
 
 # Execution
@@ -77,5 +83,3 @@ address of this machine; then update the `lastModified` of `app.pkg` in
 # Scripts
 
 * `scripts/companion-qrcode.js`: QR code of the companion (`npm run qrcode`)
-* `scripts/ffmpeg-hls.sh`, `scripts/ffmpeg-dash.sh`: prepare HLS/DASH media
-  with [FFmpeg](https://ffmpeg.org)
